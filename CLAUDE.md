@@ -4,7 +4,7 @@
 
 ```bash
 npm run dev          # Dev server → http://localhost:3000
-npm run test:run     # All tests, single run (144 tests, 5 files)
+npm run test:run     # All tests, single run (145 tests, 5 files)
 npm test             # Watch mode
 npm run build        # Production build (also runs TypeScript checks)
 ```
@@ -47,7 +47,7 @@ ISO strings (`"2026-04-06"`) are the internal format everywhere. Formatted dates
 ## Key Gotchas
 
 - **Rule 3(c) Notice of Appeal**: Rule 27(b) +3 mail/email days explicitly does NOT apply. The engine has a three-branch conditional for this — don't simplify to two branches.
-- **2027 holidays are PROVISIONAL**: Computed from standard rules, not yet officially published by NC Judicial Branch. Code comments flag this.
+- **Copy holidays from the official schedule, never compute them**: The Christmas closure doesn't follow a fixed pattern (2027 is Dec 23, 24 and 27).
 - **Tailwind CSS v4**: Uses `@theme inline` in `globals.css`, not `tailwind.config.ts`. Custom colors (navy-*, gold-*) are defined there.
 - **No external dependencies** for dates or ICS generation. Keep it that way — auditable simplicity matters for a legal tool.
 

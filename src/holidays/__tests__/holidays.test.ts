@@ -18,6 +18,7 @@ import {
   formatDate,
   isYearSupported,
 } from "../holidays";
+import { getHolidaysForYear } from "../nc-holidays";
 
 // ─── Weekend Detection ────────────────────────────────────────────
 
@@ -73,7 +74,7 @@ describe("isHoliday", () => {
     expect(isHoliday("2025-01-01")).toBe(false);
   });
 
-  it("recognizes all 2027 NC judicial holidays (provisional)", () => {
+  it("recognizes exactly the official 2027 NC judicial holidays", () => {
     const holidays2027 = [
       "2027-01-01", // New Year's Day (Friday)
       "2027-01-18", // MLK Day (Monday)
@@ -84,13 +85,12 @@ describe("isHoliday", () => {
       "2027-11-11", // Veterans Day (Thursday)
       "2027-11-25", // Thanksgiving (Thursday)
       "2027-11-26", // Day after Thanksgiving (Friday)
-      "2027-12-24", // Christmas Eve (Friday)
-      "2027-12-27", // Christmas observed (Monday — Dec 25 is Saturday)
+      "2027-12-23", // Christmas (Thursday)
+      "2027-12-24", // Christmas (Friday)
+      "2027-12-27", // Christmas (Monday)
     ];
 
-    holidays2027.forEach((date) => {
-      expect(isHoliday(date)).toBe(true);
-    });
+    expect([...getHolidaysForYear(2027)]).toEqual(holidays2027);
   });
 });
 
@@ -178,11 +178,11 @@ describe("rollForwardToBusinessDay", () => {
   });
 
   it("rolls 2027 Christmas cluster to Tuesday", () => {
-    // Dec 24 (Fri holiday) → Dec 25 (Sat) → Dec 26 (Sun) → Dec 27 (Mon holiday) → Dec 28 (Tue)
-    const result = rollForwardToBusinessDay("2027-12-24");
+    // Dec 23 (Thu holiday) → Dec 24 (Fri holiday) → Dec 25 (Sat) → Dec 26 (Sun) → Dec 27 (Mon holiday) → Dec 28 (Tue)
+    const result = rollForwardToBusinessDay("2027-12-23");
     expect(result.date).toBe("2027-12-28");
     expect(result.rolled).toBe(true);
-    expect(result.steps).toHaveLength(4); // Fri, Sat, Sun, Mon
+    expect(result.steps).toHaveLength(5); // Thu, Fri, Sat, Sun, Mon
   });
 });
 
