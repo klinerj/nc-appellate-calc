@@ -53,7 +53,7 @@ src/
     __tests__/     # Schema validation tests
 
   holidays/        # NC Judicial Branch holiday data
-    nc-holidays.ts # 2026 holiday dates (static dataset)
+    nc-holidays.ts # 2026 and 2027 holiday dates (static dataset)
     holidays.ts    # Weekend/holiday detection, roll-forward logic
     __tests__/     # Holiday edge case tests
 

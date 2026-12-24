@@ -33,15 +33,13 @@ export const NC_HOLIDAYS: Record<number, string[]> = {
   ],
 
   /**
-   * 2027 holidays — PROVISIONAL, computed from standard rules.
-   * The official NC Judicial Branch schedule for 2027 has NOT yet
-   * been published. These dates MUST be verified against
-   * https://www.nccourts.gov/holiday-schedule once available.
+   * 2027 holidays, checked 2026-12-23 against the official schedule:
+   * https://www.nccourts.gov/holiday-schedule
+   * The state (OSHR) 2027 schedule lists the same dates:
+   * https://oshr.nc.gov/documents/2027-holiday-schedule
    *
-   * Christmas 2027 note: Dec 25 falls on Saturday and Dec 26 on
-   * Sunday. Following the 2026 pattern (observed day for weekend
-   * holidays), Dec 24 (Fri) is Christmas Eve and Dec 27 (Mon) is
-   * the observed Christmas/day-after-Christmas holiday.
+   * Christmas 2027 note: Dec 25 falls on Saturday. The official
+   * closure is Dec 23 (Thu), Dec 24 (Fri) and Dec 27 (Mon).
    */
   2027: [
     "2027-01-01", // New Year's Day (Friday)
@@ -53,8 +51,9 @@ export const NC_HOLIDAYS: Record<number, string[]> = {
     "2027-11-11", // Veterans Day (Thursday)
     "2027-11-25", // Thanksgiving Day (Thursday)
     "2027-11-26", // Day after Thanksgiving (Friday)
-    "2027-12-24", // Christmas Eve (Friday)
-    "2027-12-27", // Christmas Day observed (Monday — Dec 25 is Saturday)
+    "2027-12-23", // Christmas (Thursday)
+    "2027-12-24", // Christmas (Friday)
+    "2027-12-27", // Christmas (Monday)
   ],
 };
 

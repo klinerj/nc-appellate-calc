@@ -265,6 +265,24 @@ describe("Output metadata", () => {
   });
 });
 
+// ─── 2027 Christmas Closure ───────────────────────────────────────
+
+describe("Golden Tests — 2027 Christmas closure", () => {
+  /**
+   * 30-day period ends on the first day of the 2027 Christmas closure.
+   *
+   * Service: 2027-11-23 (Tuesday), hand
+   * +7 = Nov 30, +23 = Dec 23 (Thursday, holiday)
+   * Dec 24 (Fri holiday) → Dec 25 (Sat) → Dec 26 (Sun) → Dec 27 (Mon holiday)
+   * Expected: 2027-12-28 (Tuesday)
+   */
+  it("hand service, period ends Dec 23, 2027 → Dec 28", () => {
+    const result = computeDeadline(makeInput("2027-11-23", "hand"));
+    expect(result.deadline).toBe("2027-12-28");
+    expect(result.deadlineDay).toBe("Tuesday");
+  });
+});
+
 // ─── Reply Brief (Rule 28(h), 14 days) ───────────────────────────
 
 describe("Golden Tests — Rule 28(h) Reply Brief", () => {
